@@ -5,6 +5,7 @@ import { Bell, Database, Globe, Palette, Shield, Trash2, User } from "lucide-rea
 import { toast } from "sonner";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useAppStore } from "@/store/useAppStore";
+import { CUSTOM_THEMES, useSaaSStore } from "@/store/useSaaSStore";
 import { GlassCard } from "@/components/motion/GlassCard";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -16,6 +17,8 @@ export default function SettingsPage() {
   const preferences = useAppStore((s) => s.preferences);
   const updatePreferences = useAppStore((s) => s.updatePreferences);
   const clearWorkspaceData = useAppStore((s) => s.clearWorkspaceData);
+  const customTheme = useSaaSStore((s) => s.customTheme);
+  const setCustomTheme = useSaaSStore((s) => s.setCustomTheme);
 
   const [name, setName] = useState(user?.name ?? "");
   const [bio, setBio] = useState(user?.bio ?? "");
@@ -105,6 +108,33 @@ export default function SettingsPage() {
             >
               {preferences?.effects ?? "full"}
             </button>
+          </div>
+          <div className="border-t border-foreground/10 pt-3">
+            <p className="mb-2 text-xs font-medium text-muted-foreground">
+              Custom Aurora Theme
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {CUSTOM_THEMES.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => {
+                    setCustomTheme(t.id);
+                    toast.success(`Theme: ${t.name}`);
+                  }}
+                  className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium ${
+                    customTheme === t.id
+                      ? "border-[#00D4FF] bg-foreground/10"
+                      : "border-foreground/10 bg-foreground/5"
+                  }`}
+                >
+                  <span
+                    className="h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: t.accent }}
+                  />
+                  {t.name}
+                </button>
+              ))}
+            </div>
           </div>
         </GlassCard>
 
