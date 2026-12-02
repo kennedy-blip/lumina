@@ -1,0 +1,24 @@
+{
+  "name": "LUMINA — Personal OS",
+  "short_name": "LUMINA",
+  "description": "Organize Everything. Achieve More. Offline-first tasks, goals, notes, and AI workspace.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#050816",
+  "theme_color": "#7C3AED",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
