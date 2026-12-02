@@ -1,0 +1,510 @@
+/* -------------------------------------------------------------------------- */
+/*  LUMINA design system                                                      */
+/*  Glassmorphism · Aurora mesh gradients · Dark / Light / System themes      */
+/* -------------------------------------------------------------------------- */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn/ui tokens — light */
+    --background: 228 38% 97%;
+    --foreground: 226 49% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 226 49% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 226 49% 8%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 30% 94%;
+    --secondary-foreground: 226 49% 12%;
+    --muted: 228 30% 94%;
+    --muted-foreground: 226 20% 42%;
+    --accent: 228 30% 93%;
+    --accent-foreground: 226 49% 10%;
+    --destructive: 349 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 25% 88%;
+    --input: 228 25% 88%;
+    --ring: 262 83% 58%;
+    --radius: 1.25rem;
+
+    /* LUMINA brand tokens — light */
+    --lumina-bg: #f6f7fb;
+    --lumina-fg: #0b1020;
+    --lumina-muted: rgba(11, 16, 32, 0.62);
+    --lumina-faint: rgba(11, 16, 32, 0.38);
+    --lumina-accent: #7c3aed;
+    --lumina-secondary: #00a6cc;
+    --lumina-success: #00b377;
+    --lumina-warning: #e08a00;
+    --lumina-danger: #f03a5c;
+
+    /* glass */
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-bg-strong: rgba(255, 255, 255, 0.86);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.5);
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --glass-border-strong: rgba(15, 23, 42, 0.14);
+    --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    --glass-blur: 24px;
+    --noise-opacity: 0.035;
+
+    /* aurora */
+    --aurora-1: rgba(124, 58, 237, 0.32);
+    --aurora-2: rgba(0, 212, 255, 0.26);
+    --aurora-3: rgba(0, 255, 163, 0.16);
+    --aurora-4: rgba(255, 77, 109, 0.14);
+    --aurora-mesh: radial-gradient(120% 90% at 10% 0%, rgba(124, 58, 237, 0.1), transparent 60%),
+      radial-gradient(90% 80% at 100% 10%, rgba(0, 212, 255, 0.1), transparent 60%),
+      radial-gradient(80% 70% at 50% 100%, rgba(0, 255, 163, 0.07), transparent 60%);
+    --vignette: radial-gradient(120% 120% at 50% 0%, transparent 55%, rgba(15, 23, 42, 0.08) 100%);
+
+    --noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .dark {
+    /* shadcn/ui tokens — dark */
+    --background: 229 63% 5%;
+    --foreground: 228 100% 98%;
+    --card: 229 50% 8%;
+    --card-foreground: 228 100% 98%;
+    --popover: 229 55% 7%;
+    --popover-foreground: 228 100% 98%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 229 40% 14%;
+    --secondary-foreground: 228 100% 96%;
+    --muted: 229 40% 14%;
+    --muted-foreground: 228 25% 68%;
+    --accent: 229 40% 16%;
+    --accent-foreground: 228 100% 98%;
+    --destructive: 349 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 229 40% 18%;
+    --input: 229 40% 18%;
+    --ring: 262 83% 62%;
+
+    /* LUMINA brand tokens — dark */
+    --lumina-bg: #050816;
+    --lumina-fg: #f4f6ff;
+    --lumina-muted: rgba(244, 246, 255, 0.62);
+    --lumina-faint: rgba(244, 246, 255, 0.38);
+    --lumina-accent: #7c3aed;
+    --lumina-secondary: #00d4ff;
+    --lumina-success: #00ffa3;
+    --lumina-warning: #ffb649;
+    --lumina-danger: #ff4d6d;
+
+    /* glass */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-bg-strong: rgba(12, 16, 36, 0.86);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-border-strong: rgba(255, 255, 255, 0.24);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    --noise-opacity: 0.06;
+
+    /* aurora */
+    --aurora-1: rgba(124, 58, 237, 0.5);
+    --aurora-2: rgba(0, 212, 255, 0.36);
+    --aurora-3: rgba(0, 255, 163, 0.2);
+    --aurora-4: rgba(255, 77, 109, 0.22);
+    --aurora-mesh: radial-gradient(120% 90% at 10% 0%, rgba(124, 58, 237, 0.2), transparent 60%),
+      radial-gradient(90% 80% at 100% 10%, rgba(0, 212, 255, 0.14), transparent 60%),
+      radial-gradient(80% 70% at 50% 100%, rgba(0, 255, 163, 0.08), transparent 60%);
+    --vignette: radial-gradient(120% 120% at 50% 0%, transparent 45%, rgba(0, 0, 0, 0.5) 100%);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    background-color: var(--lumina-bg);
+    color: var(--lumina-fg);
+    font-feature-settings: "ss01", "ss03", "cv01", "cv11";
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--lumina-accent) 35%, transparent);
+    color: var(--lumina-fg);
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--lumina-fg) 14%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--lumina-fg) 26%, transparent);
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--lumina-accent) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Components                                                                 */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  /* Core glass surface: 24px blur · 1px border · 28px radius · noise overlay */
+  .glass {
+    position: relative;
+    border-radius: 28px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    isolation: isolate;
+  }
+
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--noise-image);
+    background-size: 180px 180px;
+    opacity: var(--noise-opacity);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  /* Dense variant for sheets, popovers and dialogs */
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    backdrop-filter: blur(32px) saturate(180%);
+  }
+
+  /* Lightweight variant for nested elements — no backdrop filter, so nesting
+     glass surfaces never multiplies GPU cost */
+  .glass-subtle {
+    position: relative;
+    border-radius: 20px;
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-pill {
+    border-radius: 9999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      115deg,
+      var(--lumina-fg) 0%,
+      color-mix(in srgb, var(--lumina-fg) 30%, var(--lumina-accent)) 35%,
+      var(--lumina-accent) 60%,
+      var(--lumina-secondary) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-brand {
+    background-image: linear-gradient(115deg, var(--lumina-accent) 0%, var(--lumina-secondary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--lumina-fg) 8%, transparent);
+  }
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--lumina-fg) 10%, transparent),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+
+  .hairline {
+    border-color: var(--glass-border);
+  }
+
+  /* Safe-area helpers (notch / gesture bar) */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .px-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  .bottom-safe {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Utilities                                                                  */
+/* -------------------------------------------------------------------------- */
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .perspective-1400 {
+    perspective: 1400px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Motion                                                                     */
+/* -------------------------------------------------------------------------- */
+
+/* Aurora blobs animate transform only (GPU compositor) */
+.aurora-blob {
+  will-change: transform;
+  contain: strict;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* "Lite" effects mode — disables backdrop blur and ambient motion for
+   low-power devices (Settings -> Theme -> Visual effects) */
+:root[data-effects="lite"] .glass,
+:root[data-effects="lite"] .glass-pill {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-effects="lite"] .glass {
+  background: var(--glass-bg-strong);
+}
+:root[data-effects="lite"] .glass::after {
+  display: none;
+}
+:root[data-effects="lite"] .aurora-blob {
+  display: none;
+}
+
+/* Animated theme switch (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Rich text editor (TipTap)                                                  */
+/* -------------------------------------------------------------------------- */
+
+.lumina-prose {
+  color: var(--lumina-fg);
+  line-height: 1.7;
+  font-size: 0.975rem;
+}
+.lumina-prose > * + * {
+  margin-top: 0.7em;
+}
+.lumina-prose h1 {
+  font-size: 1.65rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-top: 1.2em;
+}
+.lumina-prose h2 {
+  font-size: 1.35rem;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-top: 1.1em;
+}
+.lumina-prose h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin-top: 1em;
+}
+.lumina-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--lumina-faint);
+  pointer-events: none;
+  height: 0;
+}
+.lumina-prose ul {
+  list-style: disc;
+  padding-left: 1.35rem;
+}
+.lumina-prose ol {
+  list-style: decimal;
+  padding-left: 1.35rem;
+}
+.lumina-prose li {
+  margin: 0.2em 0;
+}
+.lumina-prose li > p {
+  margin: 0;
+}
+.lumina-prose ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.1rem;
+}
+.lumina-prose ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.lumina-prose ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  margin-top: 0.28rem;
+  user-select: none;
+}
+.lumina-prose ul[data-type="taskList"] li > label input[type="checkbox"] {
+  appearance: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 0.35rem;
+  border: 1.5px solid var(--glass-border-strong);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.lumina-prose ul[data-type="taskList"] li > label input[type="checkbox"]:checked {
+  background: var(--lumina-accent);
+  border-color: var(--lumina-accent);
+}
+.lumina-prose ul[data-type="taskList"] li > label input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.1rem;
+  width: 0.28rem;
+  height: 0.52rem;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.lumina-prose ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+}
+.lumina-prose ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: var(--lumina-faint);
+  text-decoration: line-through;
+}
+.lumina-prose blockquote {
+  border-left: 3px solid var(--lumina-accent);
+  padding-left: 1rem;
+  color: var(--lumina-muted);
+  font-style: italic;
+}
+.lumina-prose code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.86em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--lumina-fg) 9%, transparent);
+}
+.lumina-prose pre {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(3, 6, 18, 0.72);
+  color: #e6edff;
+  overflow-x: auto;
+  border: 1px solid var(--glass-border);
+}
+.lumina-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.lumina-prose mark {
+  background: color-mix(in srgb, var(--lumina-warning) 38%, transparent);
+  color: inherit;
+  border-radius: 0.25rem;
+  padding: 0.05em 0.2em;
+}
+.lumina-prose hr {
+  border: 0;
+  border-top: 1px solid var(--glass-border);
+  margin: 1.5rem 0;
+}
+.lumina-prose a {
+  color: var(--lumina-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lumina-prose img {
+  border-radius: 16px;
+  max-width: 100%;
+  height: auto;
+}
