@@ -5,6 +5,9 @@ import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useAppStore } from "@/store/useAppStore";
 import { useUIStore } from "@/store/useUIStore";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { OrganizationSwitcher } from "@/components/layout/OrganizationSwitcher";
+import { LivePresenceBar } from "@/components/realtime/LivePresenceBar";
+import { NotificationsCenter } from "@/components/shared/NotificationsCenter";
 import { cn } from "@/utils/cn";
 
 export function TopBar({ title }: { title?: string }) {
@@ -17,20 +20,23 @@ export function TopBar({ title }: { title?: string }) {
   return (
     <header className="pt-safe sticky top-0 z-30 flex items-center justify-between gap-3 px-4 py-3 md:px-6">
       <div className="flex items-center gap-3">
+        <OrganizationSwitcher />
         {title ? (
-          <h1 className="text-lg font-semibold tracking-tight md:text-xl">
+          <h1 className="hidden text-lg font-semibold tracking-tight lg:block">
             {title}
           </h1>
         ) : null}
       </div>
 
       <div className="flex items-center gap-2">
+        <LivePresenceBar />
+
         <button
           onClick={() => setCommandPaletteOpen(true)}
           className="glass-pill hidden items-center gap-2 rounded-full px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground sm:flex"
         >
           <Command className="h-3.5 w-3.5" />
-          <span>Quick Search</span>
+          <span>Search</span>
           <kbd className="rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-[10px]">
             ⌘K
           </kbd>
@@ -59,6 +65,7 @@ export function TopBar({ title }: { title?: string }) {
           {isSyncing ? <RefreshCw className="h-3 w-3 animate-spin" /> : null}
         </button>
 
+        <NotificationsCenter />
         <ThemeToggle compact />
       </div>
     </header>
