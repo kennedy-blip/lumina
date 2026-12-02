@@ -163,34 +163,71 @@ export async function runMultiAI(params: {
   const model =
     params.agent?.model ??
     AI_PROVIDERS.find((p) => p.id === params.provider)?.models[0] ??
-    "local-v2";
+    "pollinations-free";
+
+  const systemPrompt = params.agent
+    ? `You are ${params.agent.name} (${params.agent.role}). ${params.agent.prompt}`
+    : "You are LUMINA AI, a concise, high-signal productivity assistant.";
 
   if (endpoint) {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        provider: params.provider,
-        model,
-        agent: params.agent,
-        messages: [{ role: "user", content: params.prompt }],
-      }),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as { content?: string };
-      return {
-        content: data.content ?? "Response received.",
-        provider: params.provider,
-        model,
-      };
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          provider: params.provider,
+          model,
+          agent: params.agent,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: params.prompt },
+          ],
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { content?: string };
+        if (data.content) {
+          return { content: data.content, provider: params.provider, model };
+        }
+      }
+    } catch {
+      // Fall through to free public AI endpoint
     }
   }
 
-  await new Promise((r) => setTimeout(r, 380));
+  // Free, zero-key live AI inference via Pollinations AI
+  if (typeof navigator === "undefined" || navigator.onLine) {
+    try {
+      const res = await fetch("https://text.pollinations.ai/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: params.prompt },
+          ],
+          model: "openai",
+        }),
+      });
+      if (res.ok) {
+        const text = await res.text();
+        if (text.trim()) {
+          return {
+            provider: params.provider,
+            model: `${model} (free-live)`,
+            content: text.trim(),
+          };
+        }
+      }
+    } catch {
+      // Fall back to offline mode if network/CORS fails
+    }
+  }
+
   const agentLabel = params.agent ? `${params.agent.name} (${params.agent.role})` : "LUMINA AI";
   return {
     provider: params.provider,
     model,
-    content: `**[${agentLabel} · ${params.provider.toUpperCase()} / ${model}]**\n\nHere is a structured response for: *"${params.prompt}"*\n\n- **Key Insight**: Focus on the highest-leverage milestone first and keep tasks atomic.\n- **Next Action**: Convert this into a Kanban card in **Projects** or pin it to **Notes**.\n\n*Ready for live inference via \`NEXT_PUBLIC_AI_ENDPOINT\`.*`,
+    content: `**[${agentLabel} · Offline Mode]**\n\nHere is a structured response for: *"${params.prompt}"*\n\n- **Key Insight**: Focus on the highest-leverage milestone first and keep tasks atomic.\n- **Next Action**: Convert this into a Kanban card in **Projects** or pin it to **Notes**.`,
   };
 }
