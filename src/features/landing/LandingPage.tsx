@@ -42,8 +42,8 @@ export function LandingPage() {
           >
             Sign In
           </Link>
-          <Link href="/signup">
-            <MagneticButton size="sm">Start Free</MagneticButton>
+          <Link href="/dashboard">
+            <MagneticButton size="sm">Open Workspace</MagneticButton>
           </Link>
         </div>
       </header>
@@ -89,9 +89,9 @@ export function LandingPage() {
               transition={{ delay: 0.24, type: "spring", stiffness: 260, damping: 24 }}
               className="mt-8 flex flex-wrap items-center gap-4"
             >
-              <Link href="/signup">
+              <Link href="/dashboard">
                 <MagneticButton size="lg">
-                  <span>Start Free</span>
+                  <span>Open Pro Workspace</span>
                   <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
               </Link>
