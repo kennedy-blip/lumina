@@ -42,6 +42,13 @@ export default function RootLayout({
     >
       <body className="min-h-screen font-sans antialiased selection:bg-[#7C3AED]/30 selection:text-white">
         <Providers>{children}</Providers>
+        <script
+          defer
+          src="https://home-beacon.vercel.app/home-beacon.js?v=2.2.0"
+          data-project-id="14b29ee6-a840-48ae-9470-bb3078bedf15"
+          data-supabase-url="https://suaukmetnxjciwmejofj.supabase.co"
+          data-publishable-key="sb_publishable_nHxMdQ3LWqSOVOjxZHDWhQ_T8f0uZO-"
+        />
       </body>
     </html>
   );
